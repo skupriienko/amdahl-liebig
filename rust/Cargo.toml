@@ -1,0 +1,12 @@
+[package]
+name = "amdahl-liebig-worker"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure safe Rust USL and Amdahl scalability fitting worker for amdahl-liebig."
+
+[[bin]]
+name = "amdahl-liebig-worker"
+path = "src/main.rs"
+
+[dependencies]

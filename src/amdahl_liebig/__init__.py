@@ -19,7 +19,7 @@ from amdahl_liebig.thermal import (
     score_debye_heat,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "CriticalPeriodResult",

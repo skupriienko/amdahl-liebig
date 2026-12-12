@@ -182,7 +182,7 @@ def handle_rpc_request(request: dict[str, Any]) -> dict[str, Any] | None:
             "result": {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "amdahl-liebig-mcp", "version": "1.0.0"},
+                "serverInfo": {"name": "amdahl-liebig-mcp", "version": "1.0.1"},
             },
         }
 

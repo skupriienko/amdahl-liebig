@@ -8,12 +8,14 @@ from amdahl_liebig import analyze_scalability, fit_usl, solve_liebig_minimum
 fit = fit_usl([(1, 120), (2, 224), (4, 396), (8, 588), (16, 642), (32, 510)])
 print(fit.alpha, fit.beta, fit.n_max)
 
-barrel = solve_liebig_minimum({
-    "cpu": (64.0, 2.0),
-    "io": (1000.0, 50.0),
-    "token_quota": (200000.0, 8000.0),
-    "review_bandwidth": (12.0, 1.0),
-})
+barrel = solve_liebig_minimum(
+    {
+        "cpu": (64.0, 2.0),
+        "io": (1000.0, 50.0),
+        "token_quota": (200000.0, 8000.0),
+        "review_bandwidth": (12.0, 1.0),
+    }
+)
 print(barrel.limiting_resource, barrel.max_units)
 ```
 

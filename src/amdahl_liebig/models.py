@@ -33,9 +33,7 @@ class LiebigResult:
         return {
             "limiting_resource": self.limiting_resource,
             "max_units": round(self.max_units, 6),
-            "headroom_by_resource": {
-                k: round(v, 6) for k, v in self.headroom_by_resource.items()
-            },
+            "headroom_by_resource": {k: round(v, 6) for k, v in self.headroom_by_resource.items()},
             "utilization_by_resource": {
                 k: round(v, 6) for k, v in self.utilization_by_resource.items()
             },

@@ -4,10 +4,6 @@
 
 ## The Problem
 
-Scalability bottlenecks and contention ceilings are explained in the pain points below.
-
-## User & Customer Pain Points Solved
-
 - **Adding more workers slows everything down:** Fits Amdahl contention (`alpha`) and Gunther coherency (`beta`) to expose the exact retrograde ceiling `N_max` before you over-provision runners or agents.
 - **Upgrading the wrong bottleneck:** Solves Liebig's Law of the Minimum across CPU, I/O, LLM token quota, and human review bandwidth so you stop scaling abundant resources while a single scarce stave caps throughput.
 - **Sunk-cost iteration past diminishing returns:** Detects S-curve plateaus (`detect_plateau`) and tells you the earliest effort point where marginal gain collapses.
@@ -61,13 +57,13 @@ Exposes 6 bounded tools (`MAX_MCP_CHARS = 8000`): `scalability_fit_usl`, `scalab
 
 ## Competitive Comparison Matrix
 
-| Capability | `amdahl-liebig` | Heavyweight SaaS / Platform | Ad-Hoc Scripts | Manual Process |
-| :--- | :--- | :--- | :--- | :--- |
-| Deterministic local execution | Yes | Cloud-dependent | Fragile | N/A |
-| Zero cloud lock-in | Yes | Vendor lock-in | Local only | N/A |
-| CLI & MCP stdio integration | Built-in | REST API / plugins | Custom wrapper | None |
-| Auditability & reproducibility | High (pure JSON I/O) | Opaque state | Variable | Low |
-| Setup overhead | Minimal (`pip install -e .`) | High | Medium | None |
+| Capability | `amdahl-liebig` | `SciPy` Notebooks | `PyMC` | `Grafana` / `Datadog` | `py-spy` / `perf` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| USL `N_max` fit (`alpha`, `beta`) | **Yes** (CLI + MCP) | Manual `curve_fit` | Custom model | No | No |
+| Liebig limiting resource | **Yes** (`cpu`/`io`/`token`/`review`) | Manual | Manual | Dashboards only | No |
+| Debye file-contention heat | **Yes** | No | No | No | No |
+| Runtime dependencies | **0 (Python + Safe Rust)** | NumPy/SciPy | NumPy/PyTensor | Agents / SaaS | Native binary |
+| Native `stdio` MCP (`<=8000c`) | **Yes** (6 tools) | No | No | External | No |
 
 ## When NOT to Use
 

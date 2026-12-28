@@ -2,6 +2,10 @@
 
 `amdahl-liebig` pinpoints why parallel systems stall, turn retrograde, or burn review and token budgets. Combining Gunther's Universal Scalability Law, Liebig's Barrel, S-curve plateaus, Debye file-contention heat, Uniformitarian creep, and Critical-Period lock-in, it runs with zero runtime dependencies and a pure safe Rust worker.
 
+## The Problem
+
+Scalability bottlenecks and contention ceilings are explained in the pain points below.
+
 ## User & Customer Pain Points Solved
 
 - **Adding more workers slows everything down:** Fits Amdahl contention (`alpha`) and Gunther coherency (`beta`) to expose the exact retrograde ceiling `N_max` before you over-provision runners or agents.
@@ -17,7 +21,13 @@ pip install -e .
 cargo build --release --manifest-path rust/Cargo.toml
 ```
 
+## Quickstart
+
+Run `amdahl-liebig` via the CLI, Python SDK, or MCP server below.
+
 ## Quick Start: CLI, SDK, and MCP
+
+Choose your preferred integration surface below.
 
 ### CLI
 
@@ -48,6 +58,16 @@ amdahl-liebig-mcp
 ```
 
 Exposes 6 bounded tools (`MAX_MCP_CHARS = 8000`): `scalability_fit_usl`, `scalability_liebig_minimum`, `scalability_plateau`, `scalability_debye_heat`, `scalability_critical_period`, and `scalability_report`.
+
+## Competitive Comparison Matrix
+
+| Capability | `amdahl-liebig` | Heavyweight SaaS / Platform | Ad-Hoc Scripts | Manual Process |
+| :--- | :--- | :--- | :--- | :--- |
+| Deterministic local execution | Yes | Cloud-dependent | Fragile | N/A |
+| Zero cloud lock-in | Yes | Vendor lock-in | Local only | N/A |
+| CLI & MCP stdio integration | Built-in | REST API / plugins | Custom wrapper | None |
+| Auditability & reproducibility | High (pure JSON I/O) | Opaque state | Variable | Low |
+| Setup overhead | Minimal (`pip install -e .`) | High | Medium | None |
 
 ## When NOT to Use
 

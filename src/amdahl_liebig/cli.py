@@ -57,6 +57,31 @@ def _load_json(path: str) -> dict[str, Any]:
     return data
 
 
+_VALUE_FLAGS = frozenset({"--points", "--resources", "--events", "--input"})
+_KNOWN_FLAGS = _VALUE_FLAGS | frozenset({"-h", "--help", "--no-normalize", "--python-only"})
+
+
+def _normalize_argv(argv: Sequence[str]) -> list[str]:
+    """Bind negative coordinate values (e.g. '--points' '-5:-2.5,1:10') as '--flag=value'."""
+    normalized: list[str] = []
+    items = list(argv)
+    idx = 0
+    while idx < len(items):
+        token = items[idx]
+        if (
+            token in _VALUE_FLAGS
+            and idx + 1 < len(items)
+            and items[idx + 1].startswith("-")
+            and items[idx + 1] not in _KNOWN_FLAGS
+        ):
+            normalized.append(f"{token}={items[idx + 1]}")
+            idx += 2
+            continue
+        normalized.append(token)
+        idx += 1
+    return normalized
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="amdahl-liebig",
@@ -94,7 +119,11 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     """Entry point for the amdahl-liebig CLI."""
     parser = _build_parser()
-    args = parser.parse_args(list(argv) if argv is not None else None)
+    raw_argv = list(argv) if argv is not None else sys.argv[1:]
+    try:
+        args = parser.parse_args(_normalize_argv(raw_argv))
+    except SystemExit as exc:
+        return exc.code if isinstance(exc.code, int) else 1
 
     if args.command == "mcp":
         return mcp_main()

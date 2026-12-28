@@ -97,3 +97,10 @@ def test_critical_period_audits_early_lock_in() -> None:
     res = audit_critical_period([(0, 16, 20), (10, 18, 20), (40, 19, 20)])
     assert res.lock_in_risk == "high"
     assert res.plasticity_remaining == pytest.approx(0.05)
+
+
+def test_cli_handles_negative_points_and_missing_value() -> None:
+    from amdahl_liebig import cli
+
+    assert cli.main(["usl", "--points", "-5:-2.5,1:10"]) == 2
+    assert cli.main(["usl", "--points"]) == 2

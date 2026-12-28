@@ -1,4 +1,4 @@
-"""Unified scalability analyzer composing all six BWI models."""
+"""Unified scalability analyzer composing all six core models."""
 
 from __future__ import annotations
 
